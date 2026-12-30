@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is Australian pay keeping up with prices?</title>
+  <meta name="description" content="Official wage and inflation data, updated automatically, with a salary calculator.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Is Australian pay keeping up with prices?</h1>
+      <p class="answer" id="answer" aria-live="polite">Loading official data…</p>
+    </header>
+
+    <form class="controls" id="controls">
+      <label>Compare since
+        <select id="start"></select>
+      </label>
+      <label>Your salary then
+        <span class="money"><input id="then" type="number" min="0" step="1000" value="70000" inputmode="numeric"></span>
+      </label>
+      <label>Your salary now (optional)
+        <span class="money"><input id="now" type="number" min="0" step="1000" inputmode="numeric"></span>
+      </label>
+    </form>
+
+    <section class="results" aria-live="polite">
+      <div><p>To buy the same things today</p><strong id="needed">–</strong></div>
+      <div><p>If your pay rose with average wages</p><strong id="average">–</strong></div>
+      <div><p>What your own pay buys</p><strong id="own">Add your salary now</strong></div>
+    </section>
+
+    <section class="card">
+      <h2>Prices and wages <span id="base"></span></h2>
+      <div class="legend">
+        <span><i class="key prices"></i>Prices</span>
+        <span><i class="key wages"></i>Wages</span>
+      </div>
+      <div id="chart"></div>
+      <details>
+        <summary>Show the numbers</summary>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Quarter</th><th>Prices</th><th>Wages</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      <p>Prices are the Consumer Price Index. Wages are the Wage Price Index, which tracks pay for the same job before tax, so promotions and bonuses are not counted.</p>
+      <p>Source: Australian Bureau of Statistics, via <a href="https://www.rba.gov.au/statistics/tables/">Reserve Bank of Australia statistical tables</a> G1 and H4. This is an independent project, not financial advice.</p>
+      <p><a href="https://github.com/SanjaiRaj747/real-pay-au">See the code on GitHub</a></p>
+    </footer>
+  </main>
+</body>
+</html>
